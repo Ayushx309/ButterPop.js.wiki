@@ -1,417 +1,249 @@
-# Creating Custom Themes
+# Themes Gallery
 
-While ButterPop.js comes with 41 built-in themes, you might want to create your own custom theme to match your application's design. This guide will show you how to create and use custom themes.
+ButterPop.js comes with 41 beautiful built-in themes. This page showcases all available themes and how to use them.
 
-## Understanding Theme Structure
+## Using Themes
 
-ButterPop.js themes are defined using CSS. Each theme is a collection of CSS rules that style the toast notification elements. The main components of a toast notification are:
-
-- The toast container (`.butterpop-toast`)
-- The icon (`.butterpop-icon`)
-- The content area (`.butterpop-content`)
-- The message (`.butterpop-message`)
-- Action buttons (`.butterpop-action-btn`)
-- The close button (`.butterpop-close`)
-- The progress bar (`.butterpop-progress`)
-
-## Creating a Custom Theme
-
-There are two ways to create a custom theme:
-
-### Method 1: Add CSS to Your Stylesheet
-
-The simplest way to create a custom theme is to add CSS rules to your application's stylesheet:
-
-```css
-/* Define your custom theme */
-.butterpop-toast.theme-mytheme {
-  background: linear-gradient(135deg, #6e48aa, #9d50bb);
-  color: white;
-  border: none;
-  border-radius: 10px;
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-}
-
-/* Style the icon */
-.butterpop-toast.theme-mytheme .butterpop-icon {
-  color: rgba(255, 255, 255, 0.9);
-}
-
-/* Style the action buttons */
-.butterpop-toast.theme-mytheme .butterpop-action-btn {
-  background: rgba(255, 255, 255, 0.2);
-  color: white;
-  border: none;
-  border-radius: 4px;
-  padding: 5px 12px;
-  transition: background 0.2s;
-}
-
-.butterpop-toast.theme-mytheme .butterpop-action-btn:hover {
-  background: rgba(255, 255, 255, 0.3);
-}
-
-/* Style the progress bar */
-.butterpop-toast.theme-mytheme .butterpop-progress {
-  background: rgba(255, 255, 255, 0.5);
-}
-
-/* Different colors for different notification types */
-.butterpop-toast.theme-mytheme.success {
-  background: linear-gradient(135deg, #28a745, #20c997);
-}
-
-.butterpop-toast.theme-mytheme.error {
-  background: linear-gradient(135deg, #dc3545, #ff6b6b);
-}
-
-.butterpop-toast.theme-mytheme.warning {
-  background: linear-gradient(135deg, #ffc107, #fd7e14);
-}
-
-.butterpop-toast.theme-mytheme.info {
-  background: linear-gradient(135deg, #17a2b8, #0dcaf0);
-}
-```
-
-### Method 2: Add CSS Dynamically
-
-You can also add your custom theme dynamically using JavaScript:
+To apply a theme to a toast notification, use the `theme` option:
 
 ```javascript
-function addCustomTheme() {
-  const style = document.createElement('style');
-  style.textContent = `
-    /* Define your custom theme */
-    .butterpop-toast.theme-mytheme {
-      background: linear-gradient(135deg, #6e48aa, #9d50bb);
-      color: white;
-      border: none;
-      border-radius: 10px;
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-    }
-    
-    /* Style the icon */
-    .butterpop-toast.theme-mytheme .butterpop-icon {
-      color: rgba(255, 255, 255, 0.9);
-    }
-    
-    /* Style the action buttons */
-    .butterpop-toast.theme-mytheme .butterpop-action-btn {
-      background: rgba(255, 255, 255, 0.2);
-      color: white;
-      border: none;
-      border-radius: 4px;
-      padding: 5px 12px;
-      transition: background 0.2s;
-    }
-    
-    .butterpop-toast.theme-mytheme .butterpop-action-btn:hover {
-      background: rgba(255, 255, 255, 0.3);
-    }
-    
-    /* Style the progress bar */
-    .butterpop-toast.theme-mytheme .butterpop-progress {
-      background: rgba(255, 255, 255, 0.5);
-    }
-    
-    /* Different colors for different notification types */
-    .butterpop-toast.theme-mytheme.success {
-      background: linear-gradient(135deg, #28a745, #20c997);
-    }
-    
-    .butterpop-toast.theme-mytheme.error {
-      background: linear-gradient(135deg, #dc3545, #ff6b6b);
-    }
-    
-    .butterpop-toast.theme-mytheme.warning {
-      background: linear-gradient(135deg, #ffc107, #fd7e14);
-    }
-    
-    .butterpop-toast.theme-mytheme.info {
-      background: linear-gradient(135deg, #17a2b8, #0dcaf0);
-    }
-  `;
-  document.head.appendChild(style);
-}
+// Apply a theme to a specific toast
+ButterPop.success("Operation completed!", { theme: "glassmorphism" });
 
-// Add the custom theme when the page loads
-document.addEventListener('DOMContentLoaded', addCustomTheme);
+// Set a default theme for all toasts
+ButterPop.configure({ theme: "material" });
 ```
 
-## Using Your Custom Theme
+## Available Themes
 
-Once you've defined your custom theme, you can use it just like any built-in theme:
+Here's a complete list of all 41 built-in themes:
 
-```javascript
-// Use your custom theme for a specific toast
-ButterPop.success("Operation completed successfully!", { 
-  theme: "mytheme" 
-});
+### Basic Themes
 
-// Or set it as the default theme for all toasts
-ButterPop.configure({ 
-  theme: "mytheme" 
-});
-```
+1. **default** - Clean, simple style with colored borders
+   ```javascript
+   ButterPop.info("Default theme", { theme: "default" });
+   ```
 
-## Advanced Theme Customization
+2. **minimal** - Subtle, minimalist style with thin borders
+   ```javascript
+   ButterPop.info("Minimal theme", { theme: "minimal" });
+   ```
 
-### Adding Animations
+3. **dark** - Dark background with light text, suitable for light websites
+   ```javascript
+   ButterPop.info("Dark theme", { theme: "dark" });
+   ```
 
-You can add animations to your custom theme:
+4. **light** - Light background with dark text, suitable for dark websites
+   ```javascript
+   ButterPop.info("Light theme", { theme: "light" });
+   ```
 
-```css
-@keyframes slide-in {
-  from { transform: translateX(100%); opacity: 0; }
-  to { transform: translateX(0); opacity: 1; }
-}
+### Modern Themes
 
-@keyframes slide-out {
-  from { transform: translateX(0); opacity: 1; }
-  to { transform: translateX(100%); opacity: 0; }
-}
+5. **glassmorphism** - Modern frosted glass effect with transparency
+   ```javascript
+   ButterPop.info("Glassmorphism theme", { theme: "glassmorphism" });
+   ```
 
-.butterpop-toast.theme-mytheme {
-  /* ... other styles ... */
-  animation: slide-in 0.3s ease forwards;
-}
+6. **material** - Google Material Design inspired with shadows and transitions
+   ```javascript
+   ButterPop.info("Material theme", { theme: "material" });
+   ```
 
-.butterpop-toast.theme-mytheme.butterpop-exit {
-  animation: slide-out 0.3s ease forwards;
-}
-```
+7. **gradient** - Smooth color gradients based on notification type
+   ```javascript
+   ButterPop.info("Gradient theme", { theme: "gradient" });
+   ```
 
-### Dark Mode Support
+8. **rounded** - Pill-shaped toasts with fully rounded corners
+   ```javascript
+   ButterPop.info("Rounded theme", { theme: "rounded" });
+   ```
 
-You can make your theme adapt to dark mode:
+9. **neumorphism** - Soft UI/Neumorphic design with adaptive light/dark mode support
+   ```javascript
+   ButterPop.info("Neumorphism theme", { theme: "neumorphism" });
+   ```
 
-```css
-/* Light mode (default) */
-.butterpop-toast.theme-mytheme {
-  background: #f8f9fa;
-  color: #212529;
-  /* ... other styles ... */
-}
+### Creative Themes
 
-/* Dark mode */
-@media (prefers-color-scheme: dark) {
-  .butterpop-toast.theme-mytheme {
-    background: #343a40;
-    color: #f8f9fa;
-    /* ... other styles ... */
-  }
-}
+10. **neon** - Glowing borders with colorful text shadows
+    ```javascript
+    ButterPop.info("Neon theme", { theme: "neon" });
+    ```
 
-/* Alternative: Support for .dark-mode class */
-body.dark-mode .butterpop-toast.theme-mytheme {
-  background: #343a40;
-  color: #f8f9fa;
-  /* ... other styles ... */
-}
-```
+11. **retro** - Vintage computer/pixel art inspired style
+    ```javascript
+    ButterPop.info("Retro theme", { theme: "retro" });
+    ```
 
-### Adding Special Effects
+12. **cyberpunk** - Futuristic neon style with scan lines and glowing effects
+    ```javascript
+    ButterPop.info("Cyberpunk theme", { theme: "cyberpunk" });
+    ```
 
-You can add special effects to make your theme stand out:
+13. **pastel** - Soft, gentle colors with smooth corners and subtle shadows
+    ```javascript
+    ButterPop.info("Pastel theme", { theme: "pastel" });
+    ```
 
-```css
-/* Add a subtle pattern */
-.butterpop-toast.theme-mytheme::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h20v20H0z' fill='%23ffffff' fill-opacity='0.05'/%3E%3C/svg%3E");
-  pointer-events: none;
-}
+14. **terminal** - Command-line inspired theme with monospace font and console aesthetics
+    ```javascript
+    ButterPop.info("Terminal theme", { theme: "terminal" });
+    ```
 
-/* Add a glowing effect */
-.butterpop-toast.theme-mytheme {
-  /* ... other styles ... */
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2), 0 0 15px rgba(110, 72, 170, 0.5);
-}
-```
+15. **elegant** - Sophisticated typography with subtle bottom borders and serif fonts
+    ```javascript
+    ButterPop.info("Elegant theme", { theme: "elegant" });
+    ```
 
-## Complete Example
+16. **bubble** - Speech bubble style with triangular tail and rounded corners
+    ```javascript
+    ButterPop.info("Bubble theme", { theme: "bubble" });
+    ```
 
-Here's a complete example of a custom "Candy Shop" theme:
+17. **forest** - Nature-inspired dark green theme with leaf pattern texture
+    ```javascript
+    ButterPop.info("Forest theme", { theme: "forest" });
+    ```
 
-```javascript
-// Add the custom theme
-const style = document.createElement('style');
-style.textContent = `
-  @keyframes candy-float {
-    0% { transform: translateY(0); }
-    50% { transform: translateY(-5px); }
-    100% { transform: translateY(0); }
-  }
-  
-  .butterpop-toast.theme-candyshop {
-    background: linear-gradient(135deg, #ffcce5, #fcdfff);
-    color: #ad1283;
-    border: none;
-    border-radius: 20px;
-    box-shadow: 0 10px 20px rgba(173, 18, 131, 0.15), 0 0 0 6px rgba(255, 255, 255, 0.8);
-    font-family: 'Quicksand', 'Segoe UI', sans-serif;
-    padding: 16px 22px;
-    position: relative;
-    overflow: hidden;
-    animation: candy-float 3s ease-in-out infinite;
-  }
-  
-  .butterpop-toast.theme-candyshop::before {
-    content: '';
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    right: -50%;
-    bottom: -50%;
-    background: radial-gradient(circle, rgba(255, 255, 255, 0.8) 10%, transparent 10.5%),
-                radial-gradient(circle, rgba(255, 255, 255, 0.7) 10%, transparent 10.5%);
-    background-size: 30px 30px;
-    background-position: 0 0, 15px 15px;
-    transform: rotate(30deg);
-    opacity: 0.2;
-    z-index: 0;
-    pointer-events: none;
-  }
-  
-  .butterpop-toast.theme-candyshop .butterpop-content {
-    position: relative;
-    z-index: 1;
-  }
-  
-  .butterpop-toast.theme-candyshop .butterpop-message {
-    font-size: 15px;
-    font-weight: 600;
-    letter-spacing: 0.3px;
-  }
-  
-  .butterpop-toast.theme-candyshop .butterpop-icon {
-    background: rgba(255, 255, 255, 0.8);
-    border-radius: 50%;
-    width: 34px;
-    height: 34px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-right: 15px;
-    box-shadow: inset 0 0 0 3px rgba(173, 18, 131, 0.2);
-  }
-  
-  .butterpop-toast.theme-candyshop.success {
-    background: linear-gradient(135deg, #d8f8e1, #c9f4ff);
-    color: #0d865f;
-    box-shadow: 0 10px 20px rgba(13, 134, 95, 0.15), 0 0 0 6px rgba(255, 255, 255, 0.8);
-  }
-  
-  .butterpop-toast.theme-candyshop.success .butterpop-icon {
-    box-shadow: inset 0 0 0 3px rgba(13, 134, 95, 0.2);
-  }
-  
-  .butterpop-toast.theme-candyshop.error {
-    background: linear-gradient(135deg, #ffe1e1, #ffd4d4);
-    color: #c53030;
-    box-shadow: 0 10px 20px rgba(197, 48, 48, 0.15), 0 0 0 6px rgba(255, 255, 255, 0.8);
-  }
-  
-  .butterpop-toast.theme-candyshop.error .butterpop-icon {
-    box-shadow: inset 0 0 0 3px rgba(197, 48, 48, 0.2);
-  }
-  
-  .butterpop-toast.theme-candyshop.warning {
-    background: linear-gradient(135deg, #fff4d9, #ffebba);
-    color: #cb6e17;
-    box-shadow: 0 10px 20px rgba(203, 110, 23, 0.15), 0 0 0 6px rgba(255, 255, 255, 0.8);
-  }
-  
-  .butterpop-toast.theme-candyshop.warning .butterpop-icon {
-    box-shadow: inset 0 0 0 3px rgba(203, 110, 23, 0.2);
-  }
-  
-  .butterpop-toast.theme-candyshop.info {
-    background: linear-gradient(135deg, #d4edff, #bfe3ff);
-    color: #0c70b4;
-    box-shadow: 0 10px 20px rgba(12, 112, 180, 0.15), 0 0 0 6px rgba(255, 255, 255, 0.8);
-  }
-  
-  .butterpop-toast.theme-candyshop.info .butterpop-icon {
-    box-shadow: inset 0 0 0 3px rgba(12, 112, 180, 0.2);
-  }
-  
-  .butterpop-toast.theme-candyshop .butterpop-action-btn {
-    background: rgba(255, 255, 255, 0.8);
-    border: none;
-    border-radius: 30px;
-    font-family: 'Quicksand', 'Segoe UI', sans-serif;
-    font-weight: 600;
-    font-size: 13px;
-    padding: 6px 16px;
-    color: inherit;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
-    transition: all 0.2s;
-  }
-  
-  .butterpop-toast.theme-candyshop .butterpop-action-btn:hover {
-    transform: translateY(-2px) scale(1.05);
-    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.15);
-    background: rgba(255, 255, 255, 0.95);
-  }
-  
-  .butterpop-toast.theme-candyshop .butterpop-progress {
-    height: 6px;
-    border-radius: 3px;
-    background: rgba(255, 255, 255, 0.6);
-    overflow: hidden;
-    position: relative;
-  }
-  
-  .butterpop-toast.theme-candyshop .butterpop-progress::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    height: 100%;
-    width: 100%;
-    background: repeating-linear-gradient(
-      45deg,
-      rgba(255, 255, 255, 0.2),
-      rgba(255, 255, 255, 0.2) 10px,
-      rgba(255, 255, 255, 0.4) 10px,
-      rgba(255, 255, 255, 0.4) 20px
-    );
-    z-index: 1;
-    animation: candy-progress 1s linear infinite;
-  }
-  
-  @keyframes candy-progress {
-    0% { background-position: 0 0; }
-    100% { background-position: 20px 0; }
-  }
-`;
-document.head.appendChild(style);
+18. **futuristic** - High-tech UI with gradients, accents, and modern typography
+    ```javascript
+    ButterPop.info("Futuristic theme", { theme: "futuristic" });
+    ```
 
-// Use the custom theme
-ButterPop.success("Welcome to the Candy Shop!", { 
-  theme: "candyshop",
-  progress: true,
-  duration: 5000
-});
-```
+19. **comic** - Fun cartoon-style design with speech bubbles and bold outlines
+    ```javascript
+    ButterPop.info("Comic theme", { theme: "comic" });
+    ```
 
-## Tips for Creating Great Themes
+20. **luxury** - Premium dark theme with gold accents and subtle gradients
+    ```javascript
+    ButterPop.info("Luxury theme", { theme: "luxury" });
+    ```
 
-1. **Maintain Consistency**: Keep your theme consistent with your application's design language.
-2. **Consider Accessibility**: Ensure good contrast between text and background colors.
-3. **Test Different Toast Types**: Make sure your theme looks good with all toast types (success, error, warning, info).
-4. **Test Responsiveness**: Ensure your theme works well on different screen sizes.
-5. **Add Subtle Animations**: Subtle animations can enhance the user experience, but don't overdo it.
-6. **Support Dark Mode**: If your application supports dark mode, make sure your theme does too.
-7. **Test with Different Content**: Make sure your theme works well with short and long messages, and with action buttons.
+### Artistic Themes
 
-## Sharing Your Theme
+21. **neon-brutalism** - Bold, skewed design with bright contrasting colors and thick outlines
+    ```javascript
+    ButterPop.info("Neon Brutalism theme", { theme: "neon-brutalism" });
+    ```
 
-If you've created a great theme that you'd like to share with the community, consider submitting a pull request to the [ButterPop.js GitHub repository](https://github.com/Ayushx309/ButterPop.js). 
+22. **monochrome** - Minimalist black and white design with geometric accents
+    ```javascript
+    ButterPop.info("Monochrome theme", { theme: "monochrome" });
+    ```
+
+23. **candy** - Sweet, colorful design with dotted patterns and soft gradients
+    ```javascript
+    ButterPop.info("Candy theme", { theme: "candy" });
+    ```
+
+24. **aqua** - Water-inspired theme with ocean gradients and wave effects
+    ```javascript
+    ButterPop.info("Aqua theme", { theme: "aqua" });
+    ```
+
+25. **nordic** - Clean Scandinavian design with minimal colors and crisp aesthetics
+    ```javascript
+    ButterPop.info("Nordic theme", { theme: "nordic" });
+    ```
+
+26. **blueprint** - Technical drawing style with grid backgrounds and structured layout
+    ```javascript
+    ButterPop.info("Blueprint theme", { theme: "blueprint" });
+    ```
+
+27. **paper** - Paper texture with folded corner effect and subtle patterns
+    ```javascript
+    ButterPop.info("Paper theme", { theme: "paper" });
+    ```
+
+28. **origami** - Paper-fold inspired design with sharp angles and geometric patterns
+    ```javascript
+    ButterPop.info("Origami theme", { theme: "origami" });
+    ```
+
+### Visual Effect Themes
+
+29. **sunset** - Warm gradient colors inspired by sunset with soft light effects
+    ```javascript
+    ButterPop.info("Sunset theme", { theme: "sunset" });
+    ```
+
+30. **holographic** - Iridescent metallic effect with rainbow highlights and reflections
+    ```javascript
+    ButterPop.info("Holographic theme", { theme: "holographic" });
+    ```
+
+31. **chalk** - Chalkboard texture with handwritten style text and rustic appeal
+    ```javascript
+    ButterPop.info("Chalk theme", { theme: "chalk" });
+    ```
+
+32. **aurora** - Northern lights inspired with flowing gradients and soft glows
+    ```javascript
+    ButterPop.info("Aurora theme", { theme: "aurora" });
+    ```
+
+33. **corporate** - Professional business-like design with clean lines and subtle accents
+    ```javascript
+    ButterPop.info("Corporate theme", { theme: "corporate" });
+    ```
+
+34. **zen** - Minimalist, calm design with subtle gradient accents and balanced aesthetics
+    ```javascript
+    ButterPop.info("Zen theme", { theme: "zen" });
+    ```
+
+35. **frost** - Translucent frosted glass effect with subtle shadows and light reflections
+    ```javascript
+    ButterPop.info("Frost theme", { theme: "frost" });
+    ```
+
+### Premium Themes
+
+36. **velvet** - Rich, luxurious dark theme with elegant typography and gradient accents
+    ```javascript
+    ButterPop.info("Velvet theme", { theme: "velvet" });
+    ```
+
+37. **quantum** - Futuristic sci-fi inspired theme with animated gradients and tech aesthetics
+    ```javascript
+    ButterPop.info("Quantum theme", { theme: "quantum" });
+    ```
+
+38. **neon-glow** - Vibrant glowing text with colorful shadows and pulsing effects
+    ```javascript
+    ButterPop.info("Neon Glow theme", { theme: "neon-glow" });
+    ```
+
+39. **watercolor** - Soft, artistic style with gradient backgrounds and subtle texture
+    ```javascript
+    ButterPop.info("Watercolor theme", { theme: "watercolor" });
+    ```
+
+40. **vintage** - Retro-inspired design with aged paper texture and classic typography
+    ```javascript
+    ButterPop.info("Vintage theme", { theme: "vintage" });
+    ```
+
+41. **pixel** - 8-bit style design with pixelated aesthetics and game-inspired colors
+    ```javascript
+    ButterPop.info("Pixel theme", { theme: "pixel" });
+    ```
+
+42. **handwritten** - Casual note-like appearance with handwritten font and paper texture
+    ```javascript
+    ButterPop.info("Handwritten theme", { theme: "handwritten" });
+    ```
+
+## Dark Mode Support
+
+Some themes (like `neumorphism`) automatically adapt to dark mode when your website has a `.dark-mode` class on the body element or when the user's system is set to dark mode.
+
+## Creating Custom Themes
+
+If you want to create your own theme, check out the [Custom Themes](Custom-Themes) guide. 
