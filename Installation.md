@@ -25,10 +25,10 @@ You can include ButterPop.js directly from a CDN:
 
 ```html
 <!-- CSS -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterpop@1.0.3/butterpop.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterpop@1.0.2/butterpop.min.css">
 
 <!-- JavaScript -->
-<script src="https://cdn.jsdelivr.net/npm/butterpop@1.0.3/butterpop.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/butterpop@1.0.2/butterpop.min.js"></script>
 ```
 
 ### ES Module (for modern applications)
