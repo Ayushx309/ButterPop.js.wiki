@@ -96,6 +96,6 @@ By contributing to ButterPop.js, you agree that your contributions will be licen
 
 ## Questions?
 
-If you have any questions about contributing, feel free to create an issue or contact the project maintainers.
+If you have any questions about contributing, feel free to create an issue or contact the me.
 
 Thank you for contributing to ButterPop.js! 🧈✨ 
